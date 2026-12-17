@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DesignSpecification } from './DesignSpecification.js';
-import type { ProductionMission } from './ProductionMission.js';
-import type { InspectionRecord } from './InspectionRecord.js';
+import type { Isic2660SchemeEntry } from './Isic2660SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DeviceBatch {
+export namespace Isic2660Receipt {
   export type PropertyKeys =
-    | 'batchCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReleased'
-    | 'manufacturedAt'
-    | 'quantity'
-    | 'releaseStatus'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governingSpecification: $SingleLinkAccessor<DesignSpecification>;
-    readonly producingMission: $SingleLinkAccessor<ProductionMission>;
-    readonly verifiedByInspection: $SingleLinkAccessor<InspectionRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2660SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,12 +58,6 @@ export namespace DeviceBatch {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -78,27 +70,39 @@ export namespace DeviceBatch {
     /**
      *   property status: active
      *
-     *   display name: 'IsReleased'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isReleased: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManufacturedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly manufacturedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseStatus'
+     *   display name: 'RootCid'
      */
-    readonly releaseStatus: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,38 +115,44 @@ export namespace DeviceBatch {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DeviceBatch, DeviceBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2660Receipt, Isic2660Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeviceBatch.Props = keyof DeviceBatch.Props,
-  > = $Osdk.Instance<DeviceBatch, OPTIONS, K>;
+    K extends keyof Isic2660Receipt.Props = keyof Isic2660Receipt.Props,
+  > = $Osdk.Instance<Isic2660Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeviceBatch.Props = keyof DeviceBatch.Props,
+    K extends keyof Isic2660Receipt.Props = keyof Isic2660Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DeviceBatch extends $ObjectTypeDefinition {
+export interface Isic2660Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DeviceBatch';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2660Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DeviceBatch.ObjectSet;
-    props: DeviceBatch.Props;
-    linksType: DeviceBatch.Links;
-    strictProps: DeviceBatch.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'DeviceBatch';
-    description: 'A traceable batch of manufactured medical devices linked to design specifications and production missions.';
-    displayName: 'Device Batch';
+    objectSet: Isic2660Receipt.ObjectSet;
+    props: Isic2660Receipt.Props;
+    linksType: Isic2660Receipt.Links;
+    strictProps: Isic2660Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2660Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2660.';
+    displayName: 'ISIC-2660 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +160,24 @@ export interface DeviceBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingSpecification: $ObjectMetadata.Link<DesignSpecification, false>;
-      producingMission: $ObjectMetadata.Link<ProductionMission, false>;
-      verifiedByInspection: $ObjectMetadata.Link<InspectionRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2660SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchCode'
+       *   display name: 'CanonicalTargetId'
        */
-      batchCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface DeviceBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,27 +205,39 @@ export interface DeviceBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReleased'
+       *   display name: 'OntologyVerificationState'
        */
-      isReleased: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManufacturedAt'
+       *   display name: 'ReceiptId'
        */
-      manufacturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseStatus'
+       *   display name: 'RootCid'
        */
-      releaseStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,22 +250,28 @@ export interface DeviceBatch extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DeviceBatch';
+    rid: 'ri.Isic2660Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DeviceBatch = {
+export const Isic2660Receipt = {
   type: 'object',
-  apiName: 'DeviceBatch',
+  apiName: 'Isic2660Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DeviceBatch',
+    rid: 'ri.Isic2660Receipt',
   },
-} satisfies DeviceBatch & { internalDoNotUseMetadata: { rid: string } } as DeviceBatch;
+} satisfies Isic2660Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2660Receipt;
